@@ -2,7 +2,7 @@
 
 Palantír is a social network simulation set in **The Lord of the Rings** universe.
 
-## Features (v1.5)
+## Features (v2.0)
 - Create an account with your race, kingdom, profession, and house or clan
 - Log in to your account
 - Write and publish post
