@@ -38,7 +38,7 @@ export default function App() {
                                </p>
                            ) : !userSearch ? (
                                <div className="flex justify-between">
-                                   <Profile />
+                                   <Profile user={null}/>
                                    <div className="relative">
                                        <PostsAll />
                                        <CreatePost />
