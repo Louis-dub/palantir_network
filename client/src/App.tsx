@@ -44,7 +44,12 @@ export default function App() {
                                        <CreatePost />
                                    </div>
                                </div>
-                           ) : <PostsByUsername userId={userSearch.id} />}
+                           ) :(<>
+                                   <Profile user={userSearch} />
+                                   <div className="relative">
+                                       <PostsByUsername userId={userSearch.id} />
+                                   </div>
+                               </>)}
                        </main>
                    </>)
                 : form === "login"
