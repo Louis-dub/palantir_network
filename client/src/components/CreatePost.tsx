@@ -28,7 +28,7 @@ export default function CreatePost() {
     }, [isOpen]);
 
     return (
-        <section className="absolute bottom-[30px] w-[100%]">
+        <section className="fixed inset-x-0 bottom-[30px] z-40 w-full md:absolute md:inset-x-auto md:w-[100%]">
             <button
                 type="button"
                 onClick={() => {

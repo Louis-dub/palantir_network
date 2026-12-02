@@ -36,7 +36,7 @@ export function Header({ setUser, setUserState }: {
     }
     
     return (
-        <header className="flex flex-col gap-4 items-stretch md:flex-row md:justify-between md:items-center p-4 items-center bg-[var(--common-accent)] text-[var(--common-background)]">
+        <header className="sticky top-0 z-50 flex flex-col gap-4 items-stretch md:static md:flex-row md:justify-between md:items-center p-4 items-center bg-[var(--common-accent)] text-[var(--common-background)]">
             <div
                 className="flex justify-center gap-4 items-center cursor-pointer hover:scale-110 active:scale-95 transition-all ease-out"
                 onClick={handleHome}
