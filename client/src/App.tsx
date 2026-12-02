@@ -44,7 +44,10 @@ export default function App() {
                                        <CreatePost />
                                    </div>
                                </div>
-                           ) : <PostsByUsername userId={userSearch.id} />}
+                           ) :(<div className="flex flex-col justify-between min-[769px]:flex-row">
+                                   <Profile user={userSearch} />
+                                   <PostsByUsername userId={userSearch.id} />
+                               </div>)}
                        </main>
                    </>)
                 : form === "login"
