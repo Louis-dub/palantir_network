@@ -9,3 +9,13 @@ export async function getUserByUsername(username: string): Promise<User> {
     }
     return response.json();
 }
+
+export async function getUsername(): Promise<string[]> {
+    const response = await fetch("/api/user");
+
+    if (!response.ok) {
+        const errorResponse: { error: string } = await response.json();
+        throw new Error(errorResponse.error);
+    }
+    return response.json();
+}
