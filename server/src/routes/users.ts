@@ -3,6 +3,17 @@ import { pool } from "../db/pool.js";
 
 const userRouter = Router();
 
+userRouter.get("/", async (req: Request, res: Response) => {
+    try {
+        const result = await pool.query("SELECT username FROM users;");
+        
+        res.status(200).json(result.rows);
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ error: "Internal server error." });
+    }
+});
+
 userRouter.get("/:username", async (req: Request, res: Response) => {
     const username = req.params.username;
 

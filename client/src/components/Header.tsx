@@ -2,7 +2,7 @@ import { useEffect, useState, type SubmitEvent } from "react";
 import type { User } from "../api/auth";
 import Logo from "../assets/logo_palantir.webp";
 import { TbCrystalBall } from "react-icons/tb";
-import { useGetUserByUsername } from "../hooks/useGetUserByUsername";
+import { useGetUserByUsername } from "../hooks/users/useGetUserByUsername";
 
 export type UserState = {
     isLoading: boolean;
