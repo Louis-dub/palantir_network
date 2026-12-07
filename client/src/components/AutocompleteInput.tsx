@@ -20,10 +20,11 @@ export default function AutocompleteInput({ users, handleSubmit }: AutocompleteI
                 onSubmit={e => handleSubmit(e, inputValue)}
             >
                 <input
-                    type="text"
+                    type="search"
                     name="search"
                     id="search"
                     placeholder="Search someone"
+                    autoComplete="nope"
                     value={inputValue}
                     onChange={e => setInputValue(e.target.value)}
                     required
