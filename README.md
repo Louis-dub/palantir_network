@@ -66,7 +66,7 @@ docker compose exec -T db psql -U commonroom -d commonroom < database/migrations
 docker compose exec -T db psql -U commonroom -d commonroom < database/migrations/004_update_user_profile.sql
 docker compose exec -T db psql -U commonroom -d commonroom < database/migrations/005_validate_user_profile.sql
 docker compose exec -T db psql -U commonroom -d commonroom < database/migrations/006_create_likes.sql
-docker compose exec -T db psql -U commonroom -d commonroom < database/migrations/007_create_likes.sql
+docker compose exec -T db psql -U commonroom -d commonroom < database/migrations/007_create_commnets.sql
 ```
 
 **Lauch the Backend**
