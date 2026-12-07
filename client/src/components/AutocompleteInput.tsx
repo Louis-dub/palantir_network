@@ -30,7 +30,7 @@ export default function AutocompleteInput({ users, handleSubmit }: AutocompleteI
                     name="search"
                     id="search"
                     placeholder="Search someone"
-                    autoComplete="nope"
+                    autoComplete="off"
                     value={inputValue}
                     onChange={e => setInputValue(e.target.value)}
                     required

@@ -10,7 +10,7 @@ export async function getUserByUsername(username: string): Promise<User> {
     return response.json();
 }
 
-export async function getUsername(): Promise<string[]> {
+export async function getUsername(): Promise<{ username: string }[]> {
     const response = await fetch("/api/user");
 
     if (!response.ok) {

@@ -55,7 +55,7 @@ export function Header({ setUser, setUserState }: {
                 </nav>
             </div>
             <AutocompleteInput
-                users={{data: users, isLoading: usersLoading, error: usersError}}
+                users={{data: users ?? [], isLoading: usersLoading, error: usersError}}
                 handleSubmit={handleSubmit}
             />
         </header>
