@@ -3,47 +3,47 @@
 @tailwind utilities;
 
 :root {
-    --hobbit-background: #F4EBDD;
-    --hobbit-card: #FFFCF5;
-    --hobbit-text-primary: #26352A;
-    --hobbit-text-secondary: #657064;
-    --hobbit-accent: #3F5B43;
-    --hobbit-border: #D8CBB4;
+    --hobbit-background: #1C2210;
+    --hobbit-card: #2B3518;
+    --hobbit-text-primary: #F2E8B8;
+    --hobbit-text-secondary: #A4B068;
+    --hobbit-accent: #E8A832;
+    --hobbit-border: #3E4C24;
 
-    --elf-background: #F3F4EF;
-    --elf-card: #FFFFFF;
-    --elf-text-primary: #24312D;
-    --elf-text-secondary: #64726C;
-    --elf-accent: #3D7467;
-    --elf-border: #D7E1DC;
+    --elf-background: #0A161C;
+    --elf-card: #14262E;
+    --elf-text-primary: #D8E8EC;
+    --elf-text-secondary: #7898A4;
+    --elf-accent: #68B8C8;
+    --elf-border: #1E3A44;
 
-    --dwarf-background: #181A1B;
-    --dwarf-card: #25292A;
-    --dwarf-text-primary: #F0E7D5;
-    --dwarf-text-secondary: #B4AA98;
-    --dwarf-accent: #C47A45;
-    --dwarf-border: #49443D;
+    --dwarf-background: #1A1210;
+    --dwarf-card: #2C1E18;
+    --dwarf-text-primary: #F0DCC8;
+    --dwarf-text-secondary: #B8886A;
+    --dwarf-accent: #E05828;
+    --dwarf-border: #4A2E20;
 
-    --man-background: #E8E1D2;
-    --man-card: #F5F0E5;
-    --man-text-primary: #332D26;
-    --man-text-secondary: #6D6256;
-    --man-accent: #7B3F3F;
-    --man-border: #C9BDAA;
+    --man-background: #141614;
+    --man-card: #1F221F;
+    --man-text-primary: #D8DCD4;
+    --man-text-secondary: #8A9284;
+    --man-accent: #A87840;
+    --man-border: #343834;
 
-    --ent-background: #E7EBDD;
-    --ent-card: #F4F6EE;
-    --ent-text-primary: #28352A;
-    --ent-text-secondary: #63715D;
-    --ent-accent: #526B3C;
-    --ent-border: #C6D0BC;
+    --ent-background: #0A1A10;
+    --ent-card: #142E1C;
+    --ent-text-primary: #C8DCC0;
+    --ent-text-secondary: #6E9468;
+    --ent-accent: #C4983A;
+    --ent-border: #244030;
 
-    --istar-background: #252839;
-    --istar-card: #30364A;
-    --istar-text-primary: #F1EEE7;
-    --istar-text-secondary: #B7BDCC;
-    --istar-accent: #D0AD69;
-    --istar-border: #4C5268;
+    --istar-background: #0A0A0C;
+    --istar-card: #16161A;
+    --istar-text-primary: #E8E8EC;
+    --istar-text-secondary: #888894;
+    --istar-accent: #D8D4C8;
+    --istar-border: #2A2A32;
 
     --general-background: #111421;
     --general-card: #1B2030;

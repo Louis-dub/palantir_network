@@ -7,17 +7,23 @@ type AutocompleteInputProps = {
         isLoading: boolean,
         error: Error | null,
     };
-    handleSubmit: (e: SubmitEvent, inputValue: string) => void;
+    handleSubmit: (inputValue: string) => void;
 }
 
 export default function AutocompleteInput({ users, handleSubmit }: AutocompleteInputProps) {
     const [inputValue, setInputValue] = useState<string>("");
 
+    function autoHandleSubmit(e: SubmitEvent) {
+        e.preventDefault();
+        handleSubmit(inputValue);
+        setInputValue("");
+    }
+
     return (
         <div className="relative w-full md:w-auto">
             <form
                 className="flex items-center rounded-full border border-[var(--common-border)] bg-[var(--common-card)] px-2"
-                onSubmit={e => handleSubmit(e, inputValue)}
+                onSubmit={e => autoHandleSubmit(e)}
             >
                 <input
                     type="search"
@@ -50,9 +56,9 @@ export default function AutocompleteInput({ users, handleSubmit }: AutocompleteI
                                 <li key={index}>
                                     <button
                                         type="button"
-                                        onClick={e => {
-                                            setInputValue(user.username);
-                                            handleSubmit(e as unknown as SubmitEvent, user.username);
+                                        onClick={() => {
+                                            handleSubmit(user.username);
+                                            setInputValue("");                                            
                                         }}
                                         className="w-full px-4 py-2 text-left text-sm text-[var(--common-text-primary)] hover:bg-[var(--common-background)] transition-colors"
                                     >

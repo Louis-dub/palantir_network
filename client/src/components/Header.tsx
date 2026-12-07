@@ -1,4 +1,4 @@
-import { useEffect, useState, type SubmitEvent } from "react";
+import { useEffect, useState } from "react";
 import type { User } from "../api/auth";
 import Logo from "../assets/logo_palantir.webp";
 import { useGetUserByUsername } from "../hooks/users/useGetUserByUsername";
@@ -26,8 +26,7 @@ export function Header({ setUser, setUserState }: {
         }
     }, [user, isLoading, error, searchQuery, setUser, setUserState]);
 
-    function handleSubmit(e: SubmitEvent, inputValue: string) {
-        e.preventDefault();
+    function handleSubmit(inputValue: string) {
         setSearchQuery(inputValue);
     }
 
