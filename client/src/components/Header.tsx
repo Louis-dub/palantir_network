@@ -1,8 +1,9 @@
-import { useEffect, useState, type SubmitEvent } from "react";
+import { useEffect, useState } from "react";
 import type { User } from "../api/auth";
 import Logo from "../assets/logo_palantir.webp";
-import { TbCrystalBall } from "react-icons/tb";
-import { useGetUserByUsername } from "../hooks/useGetUserByUsername";
+import { useGetUserByUsername } from "../hooks/users/useGetUserByUsername";
+import AutocompleteInput from "./AutocompleteInput";
+import useGetUsername from "../hooks/users/useGetUsername";
 
 export type UserState = {
     isLoading: boolean;
@@ -13,10 +14,10 @@ export function Header({ setUser, setUserState }: {
     setUser: (user: User | undefined) => void,
     setUserState: (userState: UserState) => void,
 }) {
-    const [inputValue, setInputValue] = useState<string>("");
     const [searchQuery, setSearchQuery] = useState<string>("");
 
     const {data: user, isLoading, error} = useGetUserByUsername(searchQuery);
+    const {data: users, isLoading: usersLoading, error: usersError} = useGetUsername();
 
     useEffect(() => {
         if (searchQuery !== "") {
@@ -25,8 +26,7 @@ export function Header({ setUser, setUserState }: {
         }
     }, [user, isLoading, error, searchQuery, setUser, setUserState]);
 
-    function handleSubmit(e: SubmitEvent) {
-        e.preventDefault();
+    function handleSubmit(inputValue: string) {
         setSearchQuery(inputValue);
     }
 
@@ -54,27 +54,10 @@ export function Header({ setUser, setUserState }: {
                     </ul>
                 </nav>
             </div>
-            <form
-                className="flex items-center w-full md:w-auto rounded-full border border-[var(--common-border)] bg-[var(--common-card)] px-2"
-                onSubmit={e => handleSubmit(e)}
-            >
-                <input
-                    type="text"
-                    name="search"
-                    id="search"
-                    placeholder="Search someone"
-                    value={inputValue}
-                    onChange={e => setInputValue(e.target.value)}
-                    required
-                    className="min-w-0 flex-1 bg-transparent px-3 py-2 text-[var(--common-text-primary)] outline-none placeholder:text-[var(--common-text-secondary)]"
-                />
-                <button
-                    type="submit"
-                    className="shrink-0 rounded-full p-2 text-[var(--common-accent)] hover:bg-[var(--common-background)] hover:scale-110 active:scale-95 transition-all ease-out"
-                >
-                    <TbCrystalBall size={24} />
-                </button>
-            </form>
+            <AutocompleteInput
+                users={{data: users ?? [], isLoading: usersLoading, error: usersError}}
+                handleSubmit={handleSubmit}
+            />
         </header>
     )
 }

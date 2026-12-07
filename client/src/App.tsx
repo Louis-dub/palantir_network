@@ -39,12 +39,12 @@ export default function App() {
                            ) : !userSearch ? (
                                <div className="flex justify-between">
                                    <Profile user={null}/>
-                                   <div className="relative">
+                                   <div className="relative w-full">
                                        <PostsAll />
                                        <CreatePost />
                                    </div>
                                </div>
-                           ) :(<div className="flex flex-col justify-between min-[769px]:flex-row">
+                           ) :(<div className="w-full flex flex-col justify-between min-[769px]:flex-row">
                                    <Profile user={userSearch} />
                                    <PostsByUsername userId={userSearch.id} />
                                </div>)}

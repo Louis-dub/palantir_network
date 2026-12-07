@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { getUserByUsername } from "../api/auth";
+import { getUserByUsername } from "../../api/users";
 
 export function useGetUserByUsername(username: string) {
     return useQuery({
