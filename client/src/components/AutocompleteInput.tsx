@@ -46,7 +46,7 @@ export default function AutocompleteInput({ users, handleSubmit }: AutocompleteI
                         <p className="px-4 py-3 text-sm text-[var(--common-text-secondary)]">Unable to load suggestions.</p>
                     ) : users.data.length > 0 ? (
                         <ul className="max-h-48 overflow-y-auto py-1">
-                            {users.data.map((user, index) => (
+                            {users.data.filter(user => user.username.startsWith(inputValue)).map((user, index) => (
                                 <li key={index}>
                                     <button
                                         type="button"
