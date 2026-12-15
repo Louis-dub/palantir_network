@@ -10,7 +10,7 @@ type PostsFeedProps = {
     posts: Post[];
     isLoadingPosts: boolean;
     error: Error;
-    follow?: Following[];
+    follow?: Following[] | null;
 }
 
 function PostsFeed({posts, isLoadingPosts, error, follow}: PostsFeedProps) {
@@ -28,10 +28,13 @@ function PostsFeed({posts, isLoadingPosts, error, follow}: PostsFeedProps) {
                     Could not load posts.
                 </p>
                 : posts?.length === 0
-                ? <p className="border rounded-lg p-4 bg-[var(--common-card)] border-[var(--common-border)] text-[var(--common-text-secondary)]">
-                    No posts published.
-                </p>
-                : posts?.filter(post => filterFollow.includes(post.author_id)).map(post => (
+                    ? <p className="border rounded-lg p-4 bg-[var(--common-card)] border-[var(--common-border)] text-[var(--common-text-secondary)]">
+                        No posts published.
+                  </p>
+                : posts?.filter(post =>
+                        !follow ||
+                        filterFollow.includes(post.author_id) || post.author_id === user.id
+                ).map(post => (
                     <PostCard
                         post={post}
                         btnDelete={post.author_id === user.id}
