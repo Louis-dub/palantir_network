@@ -3,7 +3,13 @@ export type Following = {
 }
 
 export async function getFollowing(): Promise<Following[]> {
-    const response = await fetch("/api/follow/following");
+    const token = sessionStorage.getItem("token");
+    const response = await fetch("/api/follow/following", {
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+        },
+    });
 
     if (!response.ok)
         throw new Error("Could not access to your followings.");

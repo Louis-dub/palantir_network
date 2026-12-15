@@ -4,6 +4,6 @@ import { getFollowing } from "../../api/follow";
 export default function useGetFollowing() {
     return useQuery({
         queryKey: ["follow"],
-        queryFn: () => getFollowing,
+        queryFn: getFollowing,
     });
 }
