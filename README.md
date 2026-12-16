@@ -2,7 +2,7 @@
 
 Palantír is a social network simulation set in **The Lord of the Rings** universe.
 
-## Features (v2.2)
+## Features (v3.0)
 - Create an account with your race, kingdom, profession, and house or clan
 - Log in to your account
 - Write and publish post
@@ -10,6 +10,7 @@ Palantír is a social network simulation set in **The Lord of the Rings** univer
 - Like a post
 - Comment a post
 - Search another user
+- Follow someone
 
 ## Overview
 
@@ -67,6 +68,7 @@ docker compose exec -T db psql -U commonroom -d commonroom < database/migrations
 docker compose exec -T db psql -U commonroom -d commonroom < database/migrations/005_validate_user_profile.sql
 docker compose exec -T db psql -U commonroom -d commonroom < database/migrations/006_create_likes.sql
 docker compose exec -T db psql -U commonroom -d commonroom < database/migrations/007_create_commnets.sql
+docker compose exec -T db psql -U commonroom -d commonroom < database/migrations/008_create_follows.sql
 ```
 
 **Lauch the Backend**

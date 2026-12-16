@@ -1,13 +1,16 @@
+import { IoEye } from "react-icons/io5";
 import type { User } from "../api/auth";
 import { useAuth } from "../contexts/useAuth";
+import usePostFollowSomeone from "../hooks/follow/usePostFollowSomeone";
 
 export default function Profile({ user }: { user: User | null }) {
     const auth = useAuth();
     const currentUser = user ? user : auth.user;
+    const {mutate: follow} = usePostFollowSomeone();
 
     return (
         <section className={`${user === null ? "hidden min-[769px]:block " : ""}m-4 w-[calc(100%-2rem)] rounded-2xl border border-[var(--common-border)] bg-[var(--common-card)] p-5 text-[var(--common-text-primary)] shadow-[0_0_40px_rgba(208,173,105,0.1)] sm:p-6 min-[769px]:min-h-[calc(100vh-128px)] min-[769px]:w-1/3 min-[769px]:flex-none`}>
-            <header className="mb-6 flex items-center gap-4 border-b border-[var(--common-border)] pb-5">
+            <header className="mb-6 flex items-center gap-4 border-b border-[var(--common-border)] pb-5 relative">
                 <div className="grid h-16 w-16 shrink-0 place-items-center rounded-full border-2 border-[var(--common-accent)] bg-[var(--common-background)] text-2xl font-bold text-[var(--common-accent)]">
                     {currentUser.username.charAt(0).toUpperCase()}
                 </div>
@@ -15,6 +18,14 @@ export default function Profile({ user }: { user: User | null }) {
                     <h1 className="break-words text-2xl font-bold sm:text-3xl">{currentUser.username}</h1>
                     <p className="mt-1 text-base font-medium text-[var(--common-accent)]">{currentUser.race}</p>
                 </div>
+                {user && (
+                    <button
+                        className="absolute right-7 top-3 p-2 flex justify-center gap-2 items-center border-2 border-[var(--common-accent)] rounded-xl text-[var(--common-accent)] bg-[var(--common-background)] transition hover:brightness-110 active:scale-[0.98]"
+                        onClick={() => follow(user.id)}
+                    >
+                        <IoEye size={24} /> Watch 
+                    </button>
+                )}
             </header>
 
             {currentUser.race === "Ent" ? (
