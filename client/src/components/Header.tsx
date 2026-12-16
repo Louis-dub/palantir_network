@@ -46,10 +46,10 @@ export function Header({ setUser, setUserState }: {
             </div>
             <div>
                 <nav>
-                    <ul className="flex flex-wrap justify-center gap-4 items-center text-xl">
+                    <ul className="flex flex-wrap justify-center gap-8 items-center text-xl">
                         <li className="cursor-pointer hover:scale-110 active:scale-95 transition-all ease-out" onClick={handleHome}>Home</li>
-                        <li className="cursor-pointer hover:scale-110 active:scale-95 transition-all ease-out">Followers</li>
-                        <li className="cursor-pointer hover:scale-110 active:scale-95 transition-all ease-out">Following</li>
+                        <li className="cursor-pointer hover:scale-110 active:scale-95 transition-all ease-out">Those who see you</li>
+                        <li className="cursor-pointer hover:scale-110 active:scale-95 transition-all ease-out">Those you see</li>
                         <li className="cursor-pointer hover:scale-110 active:scale-95 transition-all ease-out">Settings</li>
                     </ul>
                 </nav>
