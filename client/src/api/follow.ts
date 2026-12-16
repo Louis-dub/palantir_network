@@ -34,7 +34,7 @@ export async function postFollowSomeone(following_id: number) {
 
 export async function deleteFollowing(followId: number) {
     const token = sessionStorage.getItem("token");
-    const response = await fetch(`/api/likes/${followId}`, {
+    const response = await fetch(`/api/follow/${followId}`, {
         method: "DELETE",
         headers: {
             "Content-Type": "application/json",

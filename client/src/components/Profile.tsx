@@ -28,14 +28,14 @@ export default function Profile({ user }: { user: User | null }) {
                 {user && !follow ? (
                     <button
                         className="absolute right-7 top-3 p-2 flex justify-center gap-2 items-center border-2 border-[var(--common-accent)] rounded-xl text-[var(--common-accent)] bg-[var(--common-background)] transition hover:brightness-110 active:scale-[0.98]"
-                        onClick={() => unFollow(user.id)}
+                        onClick={() => following(user.id)}
                     >
                         <IoEye size={24} /> See 
                     </button>
                 ) : user && (
                     <button
                         className="absolute right-7 top-3 p-2 flex justify-center gap-2 items-center border-2 border-[var(--common-accent)] rounded-xl text-[var(--common-accent)] bg-[var(--common-background)] transition hover:brightness-110 active:scale-[0.98]"
-                        onClick={() => following(user.id)}
+                        onClick={() => unFollow(user.id)}
                     >
                         <IoEyeOff size={24} /> Unsee 
                     </button>
