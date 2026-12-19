@@ -15,7 +15,7 @@ if (!password)
 
 const pool = new Pool({
     host: "localhost",
-    port: 5433,
+    port: 5434,
     database: "commonroom",
     user: "commonroom",
     password,
