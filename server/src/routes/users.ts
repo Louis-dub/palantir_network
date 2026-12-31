@@ -14,6 +14,25 @@ userRouter.get("/", async (req: Request, res: Response) => {
     }
 });
 
+userRouter.get("/:id", async (req: Request, res: Response) => {
+    const id = req.params.id;
+
+    if (!id) {
+        res.status(400).json({ error: "Id is required." });
+        return;
+    }
+    try {
+        const result = await pool.query(`
+            SELECT id, username, race, kingdom, profession, house_clan FROM users
+            WHERE id = $1;
+        `, [id]);
+        res.status(200).json(result.rows[0]);
+    } catch (error) {
+        console.error(error);
+        res.status(500).json({ error: "Internal server error." });
+    }
+});
+
 userRouter.get("/:username", async (req: Request, res: Response) => {
     const username = req.params.username;
 
